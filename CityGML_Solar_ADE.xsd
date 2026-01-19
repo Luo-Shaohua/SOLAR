@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:Solar="http://www.citygml.org/ade/SolarADE"  xmlns:core="http://www.opengis.net/citygml/2.0" 
+xmlns:bldg="http://www.opengis.net/citygml/building/2.0" 
+xmlns:gml="http://www.opengis.net/gml" elementFormDefault="qualified" targetNamespace="http://www.citygml.org/ade/SolarADE" version="0.9">
+  <import namespace="http://www.opengis.net/citygml/2.0" schemaLocation="http://schemas.opengis.net/citygml/2.0/cityGMLBase.xsd"/>
+  <import namespace="http://www.opengis.net/gml" schemaLocation="http://schemas.opengis.net/gml/3.1.1/base/gml.xsd"/>
+  <import namespace="http://www.opengis.net/citygml/building/2.0" schemaLocation="../schemas/citygml/2.0.0/building.xsd"/>
+  <!--XML Schema document created by ShapeChange - http://shapechange.net/-->
+  <element name="SolarBuildingMainBody" substitutionGroup="bldg:_AbstractBuilding" type="Solar:SolarBuildingMainBodyType"/>
+  <complexType name="SolarBuildingMainBodyType">
+    <complexContent>
+      <extension base="bldg:_AbstractBuildingType">
+        <sequence/>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="SolarBuildingMainBodyPropertyType">
+    <sequence minOccurs="0">
+      <element ref="Solar:SolarBuildingMainBody"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+  </complexType>
+  <element name="SolarBuildingMainBodyProperties" substitutionGroup="Solar:SolarBuildingMainBody" type="Solar:SolarBuildingMainBodyPropertiesType"/>
+  <complexType name="SolarBuildingMainBodyPropertiesType">
+    <complexContent>
+      <extension base="Solar:SolarBuildingMainBodyType">
+        <sequence>
+          <element minOccurs="0" name="typeOfBuilding" type="Solar:TypeOfBuildingsType"/>
+          <element minOccurs="0" name="width" type="gml:LengthType"/>
+          <element minOccurs="0" name="yearOfConstruction" type="gml:YearType"/>
+          <element minOccurs="0" name="length" type="gml:LengthType"/>
+          <element minOccurs="0" name="height" type="gml:LengthType"/>
+          <element minOccurs="0" name="hasPVSystem" type="boolean"/>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="SolarBuildingMainBodyPropertiesPropertyType">
+    <sequence minOccurs="0">
+      <element ref="Solar:SolarBuildingMainBodyProperties"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+  </complexType>
+  <element name="SolarBuildingSurface" substitutionGroup="bldg:_BoundarySurface" type="Solar:SolarBuildingSurfaceType"/>
+  <complexType name="SolarBuildingSurfaceType">
+    <complexContent>
+      <extension base="bldg:_BoundarySurfaceType">
+        <sequence/>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="SolarBuildingSurfacePropertyType">
+    <sequence minOccurs="0">
+      <element ref="Solar:SolarBuildingSurface"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+  </complexType>
+  <element name="SolarBuildingSurfaceProperties" substitutionGroup="Solar:SolarBuildingSurface" type="Solar:SolarBuildingSurfacePropertiesType"/>
+  <complexType name="SolarBuildingSurfacePropertiesType">
+    <complexContent>
+      <extension base="Solar:SolarBuildingSurfaceType">
+        <sequence>
+          <element minOccurs="0" name="surfaceRoughness" type="gml:MeasureType"/>
+          <element minOccurs="0" name="surfaceMaterials" type="Solar:SurfaceMaterialType"/>
+          <element minOccurs="0" name="surfaceAlbedo" type="double"/>
+          <element minOccurs="0" name="windowToWallRatio" type="double"/>
+          <element minOccurs="0" name="surfaceTilt" type="gml:AngleType"/>
+          <element minOccurs="0" name="surfaceType" type="Solar:SurfaceTypesType"/>
+          <element minOccurs="0" name="surfaceArea" type="gml:AreaType"/>
+          <element minOccurs="0" name="skyViewFactor" type="double"/>
+          <element minOccurs="0" name="pvSuitability" type="string"/>
+          <element minOccurs="0" name="surfaceAzimuth" type="gml:AngleType"/>
+          <element minOccurs="0" name="availableSurfaceArea" type="gml:AreaType"/>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="SolarBuildingSurfacePropertiesPropertyType">
+    <sequence minOccurs="0">
+      <element ref="Solar:SolarBuildingSurfaceProperties"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+  </complexType>
+  <simpleType name="SurfaceMaterialType">
+    <restriction base="string">
+      <enumeration value="concrete"/>
+      <enumeration value="asphalt"/>
+      <enumeration value="stone"/>
+      <enumeration value="wood"/>
+      <enumeration value="brick"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="SurfaceTypesType">
+    <restriction base="string">
+      <enumeration value="roof"/>
+      <enumeration value="facade"/>
+      <enumeration value="wall"/>
+      <enumeration value="ceiling"/>
+    </restriction>
+  </simpleType>
+  <simpleType name="TypeOfBuildingsType">
+    <restriction base="string">
+      <enumeration value="residential"/>
+      <enumeration value="publicService"/>
+      <enumeration value="industrial"/>
+      <enumeration value="commercial"/>
+    </restriction>
+  </simpleType>
+</schema>
